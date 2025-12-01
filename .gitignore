@@ -4,3 +4,15 @@ __pycache__/
 temp_audio.mp3
 .groq_key
 " > .gitignore
+wellness_envwellness_env/
+database/chroma.sqlite3
+
+wellness_env/
+*.sqlite3
+*.bin
+*.dll
+*.pyd
+*.lib
+*.pt
+__pycache__/
+
