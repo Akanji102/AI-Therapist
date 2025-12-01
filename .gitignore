@@ -1,26 +1,73 @@
-echo "venv/
+# Python
 __pycache__/
 *.pyc
-temp_audio.mp3
-.groq_key
-" > .gitignore
-wellness_envwellness_env/
-database/chroma.sqlite3
-
-wellness_env/
-*.sqlite3
-*.bin
-*.dll
+*.pyo
 *.pyd
-*.lib
-*.pt
-__pycache__/
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
+# Virtual environments
+venv/
+env/
 wellness_env/
+ENV/
+env.bak/
+venv.bak/
+
+# Database files
+*.db
+*.sqlite
 *.sqlite3
-*.bin
-*.dll
-*.pyd
-*.lib
+
+# Audio files
+*.mp3
+*.wav
+*.ogg
+
+# Dataset files
+*.csv
+*.json
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Model files
 *.pt
-__pycache__/
+*.pth
+*.model
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temp files
+temp_*
+*.tmp
