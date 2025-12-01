@@ -1,0 +1,6 @@
+echo "venv/
+__pycache__/
+*.pyc
+temp_audio.mp3
+.groq_key
+" > .gitignore
