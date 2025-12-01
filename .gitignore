@@ -16,3 +16,11 @@ wellness_env/
 *.pt
 __pycache__/
 
+wellness_env/
+*.sqlite3
+*.bin
+*.dll
+*.pyd
+*.lib
+*.pt
+__pycache__/
