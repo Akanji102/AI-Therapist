@@ -11,60 +11,11 @@ from langchain_groq import ChatGroq
 from datetime import datetime
 from sentence_transformers import SentenceTransformer
 import streamlit as st
-import speech_recognition as sr
-import pyttsx3
-from io import BytesIO
-import base64
 
 
-# ==================== VOICE INTEGRATION ====================
+# ==================== REMOVED VOICE INTEGRATION SECTION ====================
 
-def setup_voice():
-    """Initialize voice recognition and text-to-speech"""
-    try:
-        recognizer = sr.Recognizer()
-        tts_engine = pyttsx3.init()
-        return recognizer, tts_engine
-    except Exception as e:
-        print(f"Voice setup warning: {e}")
-        return None, None
-
-
-def speech_to_text(recognizer):
-    """Convert speech to text"""
-    try:
-        with sr.Microphone() as source:
-            st.info("🎤 Listening... Speak now!")
-            recognizer.adjust_for_ambient_noise(source)
-            audio = recognizer.listen(source, timeout=10)
-
-        text = recognizer.recognize_google(audio)
-        return text
-    except sr.WaitTimeoutError:
-        st.error("⏰ Listening timeout. Please try again.")
-    except sr.UnknownValueError:
-        st.error("❌ Could not understand audio. Please try again.")
-    except Exception as e:
-        st.error(f"🎤 Microphone error: {e}")
-    return None
-
-
-def text_to_speech(text, tts_engine):
-    """Convert text to speech and create audio player"""
-    try:
-        # Save speech to bytes
-        tts_engine.save_to_file(text, 'temp_audio.mp3')
-        tts_engine.runAndWait()
-
-        # Read the file and create audio player
-        with open('temp_audio.mp3', 'rb') as f:
-            audio_bytes = f.read()
-
-        # Create audio player in Streamlit
-        st.audio(audio_bytes, format='audio/mp3')
-
-    except Exception as e:
-        st.error(f"🔊 TTS Error: {e}")
+# Removed: setup_voice(), speech_to_text(), text_to_speech() functions
 
 
 # ==================== IMPROVED CONVERSATION MEMORY SYSTEM ====================
