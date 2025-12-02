@@ -13,10 +13,8 @@ from RAG import (
     conversation_memory,
     VectorStore,
     EmbeddingManager,
-    WellnessRetriever,
-    setup_voice,
-    speech_to_text,
-    text_to_speech
+    WellnessRetriever
+    # Removed: setup_voice, speech_to_text, text_to_speech imports
 )
 
 # Page configuration
@@ -88,12 +86,6 @@ st.markdown("""
     .stExpander {
         color: white;
     }
-    .voice-section {
-        background-color: #1a202c;
-        padding: 1rem;
-        border-radius: 10px;
-        margin: 1rem 0;
-    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -110,29 +102,7 @@ def initialize_session_state():
         st.session_state.llm = None
     if 'processing' not in st.session_state:
         st.session_state.processing = False
-    if 'recognizer' not in st.session_state:
-        st.session_state.recognizer = None
-    if 'tts_engine' not in st.session_state:
-        st.session_state.tts_engine = None
-    if 'voice_initialized' not in st.session_state:
-        st.session_state.voice_initialized = False
-
-
-def initialize_voice_system():
-    """Initialize voice recognition system"""
-    try:
-        recognizer, tts_engine = setup_voice()
-        if recognizer and tts_engine:
-            st.session_state.recognizer = recognizer
-            st.session_state.tts_engine = tts_engine
-            st.session_state.voice_initialized = True
-            return True
-        else:
-            st.warning("Voice features not available - microphone or TTS may not be working")
-            return False
-    except Exception as e:
-        st.warning(f"Voice setup incomplete: {e}")
-        return False
+    # Removed voice-related session state variables
 
 
 def initialize_wellness_system():
@@ -143,9 +113,6 @@ def initialize_wellness_system():
             st.session_state.wellness_retriever = wellness_retriever
             st.session_state.llm = llm
             st.session_state.initialized = True
-
-            # Initialize voice system after main system is ready
-            initialize_voice_system()
 
         return True
     except Exception as e:
@@ -181,16 +148,6 @@ def main():
             clear_conversation()
             st.rerun()
 
-        # Voice Controls
-        st.header("🎤 Voice Features")
-        if st.session_state.voice_initialized:
-            st.success("✅ Voice Ready")
-            if st.button("🔊 Hear Last Response", use_container_width=True) and st.session_state.messages:
-                latest_response = st.session_state.messages[-1]["content"]
-                text_to_speech(latest_response, st.session_state.tts_engine)
-        else:
-            st.warning("🎤 Voice Not Available")
-
         # System status
         st.header("System Status")
         if st.session_state.initialized:
@@ -200,56 +157,6 @@ def main():
                 st.write(f"📊 Resources: {db_count}")
         else:
             st.warning("⚠️ System Not Initialized")
-
-    # Voice Input Section
-    if st.session_state.initialized and st.session_state.voice_initialized:
-        st.markdown("---")
-        st.markdown('<div class="voice-section">', unsafe_allow_html=True)
-        st.subheader("🎤 Speak Your Thoughts")
-
-        col1, col2 = st.columns([3, 1])
-
-        with col1:
-            if st.button("🎤 Start Voice Input", use_container_width=True, type="secondary"):
-                user_speech = speech_to_text(st.session_state.recognizer)
-                if user_speech:
-                    # Use the speech as input in the chat
-                    st.session_state.messages.append({"role": "user", "content": user_speech})
-
-                    # Process the voice input
-                    with st.spinner("💭 Thinking..."):
-                        try:
-                            result = wellness_advanced(
-                                query=user_speech,
-                                retriever=st.session_state.wellness_retriever,
-                                llm=st.session_state.llm
-                            )
-
-                            # Add assistant response to chat
-                            st.session_state.messages.append({
-                                "role": "assistant",
-                                "content": result["answer"],
-                                "resources": result["resources"]
-                            })
-
-                            # Rerun to update the display
-                            st.rerun()
-
-                        except Exception as e:
-                            st.error(f"Sorry, I encountered an error: {e}")
-                            st.session_state.messages.append({
-                                "role": "assistant",
-                                "content": "I apologize, but I'm having trouble processing your request right now. Please try again."
-                            })
-                            st.rerun()
-
-        with col2:
-            if st.session_state.messages:
-                if st.button("🔊 Play Last", use_container_width=True):
-                    latest_response = st.session_state.messages[-1]["content"]
-                    text_to_speech(latest_response, st.session_state.tts_engine)
-
-        st.markdown('</div>', unsafe_allow_html=True)
 
     # Main chat area
     if not st.session_state.initialized:
